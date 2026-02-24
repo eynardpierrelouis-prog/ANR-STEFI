@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>STEFI — Participer à la recherche</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1a2744;
+      --navy-light: #243260;
+      --gold: #b8922a;
+      --gold-light: #d4aa4e;
+      --cream: #f8f5ef;
+      --cream-dark: #efe9dd;
+      --text: #2c2c2c;
+      --text-muted: #6b6b6b;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(26, 39, 68, 0.97);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+      border-bottom: 1px solid rgba(184,146,42,0.3);
+    }
+
+    .nav-brand {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 5vw 80px;
+    }
+
+    .hero-bg-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(184,146,42,0.06) 1px, transparent 1px),
+        linear-gradient(rgba(184,146,42,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .hero-accent {
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,146,42,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 860px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: rgba(255,255,255,0.55);
+      font-style: italic;
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+    }
+
+    .hero-desc {
+      max-width: 580px;
+      color: rgba(255,255,255,0.72);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+    }
+
+    .hero-badges {
+      position: absolute;
+      bottom: 3rem;
+      right: 5vw;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(184,146,42,0.25);
+      color: rgba(255,255,255,0.5);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 5vw; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 500;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── RESEARCH SECTION ── */
+    #research {
+      background: var(--white);
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .research-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      line-height: 1.85;
+    }
+
+    .research-text p:last-child { margin-bottom: 0; }
+
+    .anr-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+      margin-top: 1.5rem;
+    }
+
+    .anr-link:hover { border-color: var(--gold); }
+
+    .research-wp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .wp-card {
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .wp-number {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .wp-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .wp-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── COORDINATOR ── */
+    #coordinator {
+      background: var(--cream-dark);
+    }
+
+    .coord-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .coord-avatar {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'EB Garamond', serif;
+      font-size: 3rem;
+      color: var(--gold-light);
+      border: 3px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .coord-name {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .coord-role {
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .coord-bio {
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 620px;
+    }
+
+    .partners-strip {
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .partners-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .partners-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .partner-tag {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.1);
+      color: var(--navy-light);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.45rem 1rem;
+    }
+/* ── FOOTER ── */
+    footer {
+      background: #111827;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 3rem 5vw;
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .research-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .coord-grid { grid-template-columns: 1fr; text-align: center; }
+      .coord-avatar { margin: 0 auto; }
+      .admin-form { grid-template-columns: 1fr; }
+      .booking-form-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-content > * {
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-eyebrow { animation-delay: 0.1s; }
+    .hero-title { animation-delay: 0.25s; }
+    .hero-subtitle { animation-delay: 0.35s; }
+    .hero-desc { animation-delay: 0.45s; }
+    .hero-cta-group { animation-delay: 0.55s; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">STEFI</div>
+  <ul class="nav-links">
+    <li><a href="#research">Le projet</a></li>
+    <li><a href="#coordinator">L'équipe</a></li>
+    <li><a href="https://calendar.app.google/eREG53wgqSmLU7Pt7" target="_blank" rel="noopener noreferrer"> Participer</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-accent"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Recherche ANR · ANR-22-CE26-0011</div>
+    <h1 class="hero-title">
+      Start-ups, Trajectoires<br/>Entrepreneuriales et<br/><em>Financement de l'Innovation</em>
+    </h1>
+    <p class="hero-subtitle">Projet STEFI — Finance entrepreneuriale</p>
+    <p class="hero-desc">
+      Nous menons une recherche scientifique sur les critères de décision qui conditionnent
+      les investissements des business angels. Votre expérience d'investisseur est précieuse
+      pour faire avancer la connaissance sur le financement de l'innovation en France.
+    </p>
+    <div class="hero-cta-group">
+      <a href="https://calendar.app.google/eREG53wgqSmLU7Pt7" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        Prendre rendez-vous →
+      </a>
+      <a href="https://anr.fr/Projet-ANR-22-CE26-0011" target="_blank" rel="noopener" class="btn-secondary">
+        Voir la fiche ANR ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-badges">
+    <span class="badge">Confidentiel</span>
+    <span class="badge">1h</span>
+    <span class="badge">Entretien semi-directif</span>
+    <span class="badge">Financement ANR</span>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-label">Le projet de recherche</div>
+  <h2 class="section-title">Comprendre le financement<br/>des start-ups innovantes</h2>
+
+  <div class="research-grid">
+    <div class="research-text">
+      <p>
+        Le projet <strong>STEFI</strong> (Start-ups : Trajectoires Entrepreneuriales et Financement
+        de l'Innovation) est financé par l'Agence Nationale de la Recherche dans le cadre du
+        programme CE26 — Individus, entreprises, marchés, finance, management.
+      </p>
+      <p>
+        L'un des axes centraux de ce projet porte sur l'identification des <strong>signaux d'innovation</strong>
+        et des <strong>critères de décision</strong> propres aux différentes catégories d'investisseurs,
+        notamment les business angels, lors de l'évaluation de start-ups en phase d'amorçage.
+      </p>
+      <p>
+        Nous souhaitons recueillir votre témoignage à travers un entretien semi-directif d'environ
+        30 minutes - 1 heure, portant sur votre processus d'investissement, vos critères d'évaluation et
+        votre expérience de l'écosystème entrepreneurial français.
+      </p>
+      <p>
+        Toutes les données recueillies sont anonymisées et traitées dans le strict respect
+        du RGPD. Elles ne seront utilisées qu'à des fins de recherche académique.
+      </p>
+      <a href="https://anr.fr/Projet-ANR-22-CE26-0011" target="_blank" rel="noopener" class="anr-link">
+        ↗ Consulter la fiche officielle du projet sur le site ANR
+      </a>
+    </div>
+
+    <div class="research-wp-list">
+      <div class="wp-card">
+        <div class="wp-number">WP 2</div>
+        <div class="wp-title">Signaux d'innovation & catégories d'investisseurs</div>
+        <div class="wp-desc">Identification des signaux précoces d'innovation et de leur pertinence informationnelle selon le profil de l'investisseur.</div>
+      </div>
+      <div class="wp-card">
+        <div class="wp-number">WP 3</div>
+        <div class="wp-title">Dynamique financière des start-ups</div>
+        <div class="wp-desc">Analyse des trajectoires de financement de la création à la sixième année d'existence, rôle de chaque catégorie d'investisseur.</div>
+      </div>
+      <div class="wp-card">
+        <div class="wp-number">WP 4</div>
+        <div class="wp-title">Performance & trajectoires d'entreprise</div>
+        <div class="wp-desc">Impact des métriques d'innovation et de financement sur la croissance, les montants levés et la survie des start-ups.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COORDINATOR -->
+<section id="coordinator">
+  <div class="section-label">L'équipe de recherche</div>
+  <h2 class="section-title">Coordination du projet</h2>
+
+  <div class="coord-grid">
+    <div class="coord-avatar">VF</div>
+    <div>
+      <div class="coord-name">Valérie François</div>
+      <div class="coord-role">Coordinatrice scientifique · Lille University Management (LUMEN)</div>
+      <p class="coord-bio">
+        Valérie François est maître de conférences en sciences de gestion à Lille University Management.
+        Ses travaux portent sur le financement de l'innovation, les trajectoires entrepreneuriales
+        et les stratégies d'investissement dans les entreprises en phase de démarrage.
+        Elle coordonne le projet STEFI en partenariat avec HDFID et plusieurs universités françaises.
+      </p>
+    </div>
+  </div>
+
+  <div class="partners-strip">
+    <div class="partners-label">Partenaires institutionnels</div>
+    <div class="partners-list">
+      <span class="partner-tag">LUMEN — Lille University Management</span>
+      <span class="partner-tag">HDFID — Hauts-de-France Innovation Développement</span>
+      <span class="partner-tag">PRIM — Université Paris 1 Panthéon-Sorbonne</span>
+      <span class="partner-tag">ICL — Institut Catholique de Lille</span>
+      <span class="partner-tag">CEROS — Université Paris Nanterre</span>
+      <span class="partner-tag">Université de Rennes</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <strong style="color:rgba(255,255,255,0.7);">Projet STEFI</strong> — ANR-22-CE26-0011<br/>
+    Start-ups : Trajectoires Entrepreneuriales et Financement de l'Innovation<br/>
+    Financé par l'<a href="https://www.anr.fr" target="_blank">Agence Nationale de la Recherche</a> · Décembre 2022 – 36 mois<br/>
+    Aide ANR : 263 687 €
+  </p>
+  <p style="margin-top:1.5rem;">
+    <a href="https://anr.fr/Projet-ANR-22-CE26-0011" target="_blank">Fiche projet ANR</a>
+    &nbsp;·&nbsp;
+    Données anonymisées · Usage strictement académique · Conforme RGPD
+  </p>
+</footer>
+</body>
+</html>
